@@ -20,8 +20,8 @@ body{
     color:#fff;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+    scroll-behavior: auto;
 }
 
 section{
@@ -126,7 +126,7 @@ section{
 
     align-items:center;
 
-    background-image:url('../img/tritans.jpg') !important;
+    background-image:url('../img/cek.jpeg') !important;
 
     background-repeat:no-repeat;
 

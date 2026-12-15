@@ -311,3 +311,53 @@ document.getElementById("jamJadwal").value = jam;
 }
 
 
+//durasi scroll
+
+
+document.addEventListener("click", function(e) {
+    const link = e.target.closest('a[href^="#"]');
+
+    if (!link) return;
+
+    const id = link.getAttribute("href").substring(1);
+    const target = document.getElementById(id);
+
+    if (!target) return;
+
+    e.preventDefault();
+
+    const start = window.scrollY;
+    const navbarOffset = 90;
+    const end = target.getBoundingClientRect().top
+                + window.scrollY - navbarOffset;
+
+    const distance = end - start;
+    const duration = 1200;
+    let startTime = null;
+
+    function animateScroll(currentTime) {
+        if (!startTime) startTime = currentTime;
+
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Gerakan lebih halus di awal dan akhir
+        const ease = progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        window.scrollTo(0, start + distance * ease);
+
+        if (progress < 1) {
+            requestAnimationFrame(animateScroll);
+        }
+    }
+
+    history.replaceState(null, "", "#" + id);
+
+    requestAnimationFrame(animateScroll);
+});
+
+javascript
+const duration = 1200;
+
